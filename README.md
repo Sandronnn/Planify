@@ -1,121 +1,142 @@
-**Smart Notes — Personal Notes, Tasks & Calendar Manager**
+<div align="center">
 
-Smart Notes is a simple web app for keeping personal notes, grouped to-do tasks, and scheduled dates together in one clean place. You can write and search notes, organize tasks by topic, and see what is coming up on a monthly calendar.
+# Planify
 
-1. **Project name and description**
+### Notes, tasks, and dates — organized in one workspace.
 
-* **Project name:** Smart Notes — Personal Notes, Tasks & Calendar Manager
-* **What it does:** A full-stack web app built with the MERN stack that lets you save notes, manage topic-based to-do lists, and track scheduled notes and due tasks on a calendar. Everything is saved safely in a real database, so your data stays even after refreshing or restarting the app.
+Planify is a full-stack personal organizer for capturing notes, structuring to-dos, and keeping track of important dates. Create your own folders and lists, find notes quickly, and see scheduled items on a monthly calendar.
 
-2. **Features and functionality**
+![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white)
+![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?logo=mongodb&logoColor=white)
 
-* **Notes:** Create, view, edit, and delete notes with a title (up to 100 characters) and content (up to 10,000 characters). Notes appear as clean pastel cards sorted newest first.
-* **Safe delete:** Clicking delete on a note asks for confirmation first so you do not remove anything by mistake.
-* **Search:** Search notes by title (full or partial words, uppercase or lowercase does not matter) and clear the search in one click.
-* **Topic-grouped To-Do List:** Add tasks with an optional topic such as *College Work*, *Personal*, or *Project Development* (tasks without a topic go under *General*). Tasks with the same topic are grouped into their own section, with an **Add task** button inside each section.
-* **Task actions & filtering:** Mark tasks as complete or incomplete, edit or move them between topics, delete them, switch between **All Tasks** and any topic, and see a clear empty message if a topic has no tasks left.
-* **Monthly Calendar:** Move between months or jump to **Today**. Scheduled notes show a **blue** dot and due tasks show a **green** dot. Clicking any date shows all notes and tasks for that day, and clicking an item opens it for editing.
-* **Helpful feedback:** Shows clear confirmation messages, friendly warnings for blank or invalid inputs, readable error messages if the server is offline, and works smoothly on desktop, tablet, and mobile screens.
-* **Kept simple on purpose:** No logins/accounts, no AI text generation, no file uploads, no rich-text formatting, no reminders, and no sharing features.
+</div>
 
-3. **Technologies used**
+## ✨ What you can do
 
-* **Frontend (what you see):** React, Vite, JavaScript, plain CSS, Axios, and Lucide icons.
-* **Backend (behind the scenes):** Node.js and Express.
-* **Database:** MongoDB (with Mongoose), run locally using Docker.
-* **Other tools:** Git, GitHub, VS Code, and the **CodeZero AI IDE extension** (`frigga.code0`).
+- **Keep useful notes:** Create, edit, search, schedule, and remove notes.
+- **Shape your task space:** Organize tasks into folders and independent lists, then rename or remove them as needed.
+- **Track progress:** Update task details, mark tasks complete, and filter by completion, location, or due date.
+- **See the month at a glance:** Browse dates and view notes and tasks scheduled for a selected day.
+- **Stay oriented:** Get clear empty, loading, confirmation, and error states across desktop and mobile layouts.
 
-4. **Application architecture**
+## 🧰 Built with
 
-* The project is split into two main folders: **client** (the website interface) and **server** (the backend that saves and sends data).
-* Inside **client/src/** are the screens and building blocks: Header (Notes, Todos, Calendar tabs), SearchBar, NotesGrid, NoteCard, NoteEditor, TodoList, TodoEditor, CalendarView, confirmation dialog, loading/empty states, and message banners.
-* Inside **server/** the code is organized neatly into database connection, data models (`Note`, `Todo`, `TodoFolder`, and `TodoList`), request handlers, routes, error handling, and helper checks.
-* The frontend talks to the backend for all real data (no fake or hardcoded sample notes):
-  * **Notes:** create, list, view one, update, delete, search by title, and filter by date range (`/api/notes`).
-  * **Tasks:** create, list, update, delete, filter by topic or completion, and filter by date range (`/api/todos`).
-* Dates are stored as plain calendar dates (year-month-day) so they never shift to the wrong day across time zones.
+| Area | Tools |
+| --- | --- |
+| User interface | React, Vite, JavaScript, CSS |
+| Icons and requests | Lucide React, Axios |
+| API | Node.js, Express |
+| Data storage | MongoDB, Mongoose |
+| Local database | Docker Compose |
 
-5. **Setup and installation**
+## 🚀 Run Planify locally
 
-You need **Git**, **Node.js** (20 or newer recommended), **npm**, and **Docker Desktop** installed on your computer.
+### Requirements
 
-* **Step 1 — Get the project and start the database:**
+- Git
+- Node.js and npm
+- Docker Desktop (or Docker Engine with Compose)
+
+### 1. Get the code and start MongoDB
+
 ```powershell
-git clone https://github.com/Gowshik-06/SmartNotes.git
-cd SmartNotes
+git clone https://github.com/Sandronnn/Planify.git
+cd Planify
 docker compose up -d
 ```
 
-* **Step 2 — Set up the backend:**
+### 2. Configure the environment
+
+From the project root, copy the example environment files:
+
+```powershell
+Copy-Item server/.env.example server/.env
+Copy-Item client/.env.example client/.env
+```
+
+The provided defaults use MongoDB at `127.0.0.1:27017`, the API at `http://localhost:5000`, and the frontend at `http://localhost:5173`. Keep local `.env` files private; do not commit secrets or local configuration.
+
+### 3. Install dependencies and start the API
+
+In a terminal:
+
 ```powershell
 cd server
-Copy-Item .env.example .env
 npm install
+npm run dev
 ```
-  The default settings connect to the local database on port `27017` and run the backend on port `5000`.
 
-* **Step 3 — Set up the frontend (in a second terminal):**
+The API starts at `http://localhost:5000` after connecting to MongoDB.
+
+### 4. Start the web app
+
+Open a second terminal from the project root:
+
 ```powershell
 cd client
-Copy-Item .env.example .env
 npm install
-```
-  The default setting points to `http://localhost:5000/api`. Never commit `.env` files to GitHub.
-
-6. **Run the application**
-
-* **Start the backend** (inside the `server` folder):
-```powershell
 npm run dev
 ```
-  Wait until you see that MongoDB is connected and the server is running on **http://localhost:5000**.
 
-* **Start the frontend** (inside the `client` folder, in a second terminal):
-```powershell
-npm run dev
+Open the local URL printed by Vite (usually `http://localhost:5173`).
+
+## 🗂️ Project map
+
+```text
+Planify/
+├── client/       React + Vite application
+│   └── src/
+│       ├── api/          API clients for notes and tasks
+│       ├── components/   Editors, calendar, lists, and shared UI
+│       └── utils/        Date and task-tree helpers
+├── server/       Express API and MongoDB models
+│   ├── config/           Database connection
+│   ├── controllers/     Request handling
+│   ├── models/           Notes, tasks, folders, and lists
+│   └── routes/           REST endpoints
+└── docker-compose.yml   Local MongoDB service
 ```
-  Open **http://localhost:5173** in your browser.
 
-* **Other helpful commands:**
-  * Run `npm start` inside `server` to start without auto-reload.
-  * Run `npm run lint` inside `client` to check code quality.
-  * Run `npm run build` inside `client` to create the production build.
-  * Run `docker compose down` from the project root to stop the database (your saved notes and tasks stay safe).
+## 🔌 API at a glance
 
-7. **AI development experience**
+All endpoints are served from `http://localhost:5000/api` by default.
 
-* This project was built step by step using the **CodeZero AI IDE extension** (`frigga.code0`) inside VS Code, guided by simple written rule files in **Agents/** (`project.md`, `frontend.md`, `backend.md`, and `tester.md`).
-* CodeZero helped speed up creating folders, setting up the database, building the screens, and adding new features while keeping the code neat and simple.
-* Working in small phases helped a lot: every feature was checked and tested right after building it instead of waiting until the end. Some generated code had small mistakes, so careful review and real testing were always essential.
-* Main project milestones in Git history: setup (`6abf343`), database connection (`e1e4df9`), notes backend (`d5a9625`), notes interface (`3942445`), integration fixes (`48e2031`), basic to-do list (`01a10e2`), topic-grouped tasks (`82113f5`), integrated calendar and UX fixes (`7ce1ac3`), and hierarchical folders and independent todo lists (`3e8abac`).
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET`, `POST` | `/notes` | List/search notes or create one |
+| `GET`, `PUT`, `DELETE` | `/notes/:id` | Read, update, or remove a note |
+| `GET`, `POST` | `/todos` | Filter tasks or create one |
+| `GET` | `/todos/tree` | Retrieve folders, lists, and task counts |
+| `POST`, `PUT`, `DELETE` | `/todos/folders` | Create, rename, or remove a folder |
+| `POST`, `PUT`, `DELETE` | `/todos/lists` | Create, rename, or remove a task list |
+| `PUT`, `DELETE` | `/todos/:id` | Update or remove a task |
 
-8. **CodeZero activities and independent verification**
+## ⚙️ Configuration and data
 
-* **(a) Project setup and database connection**
-  * **How CodeZero helped:** Set up the separate frontend and backend folders, prepared the Docker database setup, created the note data model, and made sure the server connects to the database before starting.
-  * **What I checked independently:** Tested that the server refuses to start when the database is turned off, checked that blank or overly long notes are rejected, saved and deleted real test notes in MongoDB, and removed an extra tool that caused security warnings.
-  * **Final outcome:** The project starts cleanly, connects reliably, and keeps saved data safe.
+- Server settings are read from `server/.env`: `PORT`, `MONGO_URI`, and `CLIENT_URL`.
+- The frontend API base URL can be set with `VITE_API_URL` in `client/.env`.
+- MongoDB runs in Docker with a named volume, so stopping the container does not remove saved data.
+- To stop the local database, run `docker compose down` from the project root. Avoid `docker compose down -v` unless you intend to delete the database volume and its data.
 
-* **(b) Notes backend and error handling**
-  * **How CodeZero helped:** Built the create, view, edit, delete, and search actions for notes along with clear error messages for bad inputs or missing notes.
-  * **What I checked independently:** Tested every action against the live server with valid, blank, overly long, and invalid inputs, plus special characters in search. Found and fixed a browser access rule issue and an outdated database option warning.
-  * **Final outcome:** All note actions return clean, consistent responses without exposing internal error details.
+## 🛠️ Useful development commands
 
-* **(c) Frontend design and live integration**
-  * **How CodeZero helped:** Created the warm, clean interface, reusable components (header, search bar, note cards, editor, delete confirmation, loading and empty screens), and connected every button to the real backend.
-  * **What I checked independently:** Clicked through every flow in a real browser, checked mobile and desktop layouts for unwanted side-to-side scrolling, improved text contrast for easier reading, and tested what happens when the backend goes offline and comes back. Found and fixed three sync issues (ghost cards after deleting/editing a removed note, and showing a new note created during a search).
-  * **Final outcome:** All five core note features work smoothly on phone and desktop screens with clear error recovery.
+Run each command from its corresponding folder:
 
-* **(d) Topic-grouped To-Do List**
-  * **How CodeZero helped:** Added the task model, backend actions, and simple task screens so users can add a topic name, group tasks into separate lists, filter by topic, mark tasks done, and edit or delete them.
-  * **What I checked independently:** Reviewed the suggested starter code and fixed several issues (wrong icon names, broken form validation, missing data checks, and layout styles). Tested creating, grouping, filtering, moving tasks between topics, checking off, deleting, and empty-topic messages in a real browser, while confirming Notes still worked.
-  * **Final outcome:** Users can manage independent task lists such as *College Work*, *Personal*, and *Project Development* alongside their notes.
+| Folder | Command | Result |
+| --- | --- | --- |
+| `server/` | `npm run dev` | Start the API with Node watch mode |
+| `server/` | `npm start` | Start the API normally |
+| `client/` | `npm run dev` | Start the Vite development server |
+| `client/` | `npm run lint` | Check frontend code with Oxlint |
+| `client/` | `npm run build` | Create a production frontend build |
+| `client/` | `npm run preview` | Preview the production build locally |
 
-* **(e) Monthly Calendar integration**
-  * **How CodeZero helped:** Added optional dates to existing notes and tasks, date pickers in both editors, colored date badges, the monthly calendar screen, and the **Notes | Todos | Calendar** top navigation tabs.
-  * **What I checked independently:** Verified that invalid dates (like February 30) are rejected, blue (notes) and green (tasks) dots appear on the right days, moving dates between months updates the calendar immediately, deleting items removes their dots, no extra database collections were added, and code checks and build passed with no errors.
-  * **Final outcome:** Notes and tasks show up on the correct calendar dates without shifting days across time zones, and existing features keep working properly.
+---
 
-* **Honest remaining notes:**
-  * Automated test scripts were run during verification but are not permanently saved inside the project yet.
-  * Browser checks were done in Chrome (desktop and mobile screen sizes), not on physical phones or other browsers like Firefox/Safari.
+<div align="center">
+
+**Plan your notes. Organize your tasks. Keep your days in view.**
+
+</div>
